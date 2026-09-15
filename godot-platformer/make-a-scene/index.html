@@ -821,7 +821,7 @@
     100% { transform: scale(2.5); opacity: 0; }
   }
 
-  /* Heart drag ghost (mid-flight) */
+  /* Icon drag ghost (mid-flight) */
   .drag-ghost {
     position: absolute;
     z-index: 11;
@@ -1274,6 +1274,27 @@
 </style>
 </head>
 <body>
+<!-- Reusable platform-art symbols (simplified from icon.png): an orange tile
+     with a black platform + bounce motif. #platIcon = the art; #platIconAlt =
+     an edited (recolored) version, used to show "edit source -> copies update". -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="platIcon" viewBox="0 0 100 100">
+      <rect x="2" y="2" width="96" height="96" rx="20" fill="#e8672e"/>
+      <path d="M 24 42 Q 34 70 54 60" fill="none" stroke="#151515" stroke-width="5" stroke-dasharray="0.5 8" stroke-linecap="round"/>
+      <circle cx="29" cy="30" r="9" fill="#151515"/>
+      <rect x="16" y="63" width="26" height="9" rx="3" fill="#151515"/>
+      <rect x="56" y="51" width="30" height="9" rx="3" fill="#151515"/>
+    </symbol>
+    <symbol id="platIconAlt" viewBox="0 0 100 100">
+      <rect x="2" y="2" width="96" height="96" rx="20" fill="#4a90d9"/>
+      <path d="M 24 42 Q 34 70 54 60" fill="none" stroke="#0e1a26" stroke-width="5" stroke-dasharray="0.5 8" stroke-linecap="round"/>
+      <circle cx="29" cy="30" r="9" fill="#0e1a26"/>
+      <rect x="16" y="63" width="26" height="9" rx="3" fill="#0e1a26"/>
+      <rect x="56" y="51" width="30" height="9" rx="3" fill="#0e1a26"/>
+    </symbol>
+  </defs>
+</svg>
 <div class="layout">
 
   <!-- ============================================== -->
@@ -1486,48 +1507,48 @@
             <rect x="0" y="170" width="380" height="6" fill="#7ab85c"/>
 
             <!-- Platform copies appear one by one across an 8-second loop -->
-            <!-- Each platform = circle + heart -->
+            <!-- Each platform = circle + icon -->
 
-            <!-- Platform 1 (appears first), platform cy=155, ry=6 → top=149, heart bottom at 148 -->
+            <!-- Platform 1 (appears first), platform cy=155, ry=6 → top=149, icon bottom at 148 -->
             <g>
               <animate attributeName="opacity" values="0;1;1;1;1;1;1;1;1;0" dur="8s" repeatCount="indefinite"/>
-              <ellipse cx="50" cy="155" rx="14" ry="6" fill="#2d8a82"/>
-              <path d="M 50 148 Q 45 143 45 139 Q 45 137 48 137 Q 49 137 50 139 Q 51 137 52 137 Q 55 137 55 139 Q 55 143 50 148 Z" fill="#ff3a6a"/>
+              <rect x="36" y="149" width="28" height="12" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="43.84" y="136.34" width="12.32" height="12.32"/>
             </g>
 
-            <!-- Platform 2, cy=125 → heart bottom at 118 -->
+            <!-- Platform 2, cy=125 → icon bottom at 118 -->
             <g>
               <animate attributeName="opacity" values="0;0;1;1;1;1;1;1;1;0" dur="8s" repeatCount="indefinite"/>
-              <ellipse cx="110" cy="125" rx="14" ry="6" fill="#2d8a82"/>
-              <path d="M 110 118 Q 105 113 105 109 Q 105 107 108 107 Q 109 107 110 109 Q 111 107 112 107 Q 115 107 115 109 Q 115 113 110 118 Z" fill="#ff3a6a"/>
+              <rect x="96" y="119" width="28" height="12" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="103.84" y="106.34" width="12.32" height="12.32"/>
             </g>
 
-            <!-- Platform 3, cy=148 → heart bottom at 141 -->
+            <!-- Platform 3, cy=148 → icon bottom at 141 -->
             <g>
               <animate attributeName="opacity" values="0;0;0;1;1;1;1;1;1;0" dur="8s" repeatCount="indefinite"/>
-              <ellipse cx="172" cy="148" rx="14" ry="6" fill="#2d8a82"/>
-              <path d="M 172 141 Q 167 136 167 132 Q 167 130 170 130 Q 171 130 172 132 Q 173 130 174 130 Q 177 130 177 132 Q 177 136 172 141 Z" fill="#ff3a6a"/>
+              <rect x="158" y="142" width="28" height="12" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="165.84" y="129.34" width="12.32" height="12.32"/>
             </g>
 
-            <!-- Platform 4, cy=115 → heart bottom at 108 -->
+            <!-- Platform 4, cy=115 → icon bottom at 108 -->
             <g>
               <animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1;0" dur="8s" repeatCount="indefinite"/>
-              <ellipse cx="234" cy="115" rx="14" ry="6" fill="#2d8a82"/>
-              <path d="M 234 108 Q 229 103 229 99 Q 229 97 232 97 Q 233 97 234 99 Q 235 97 236 97 Q 239 97 239 99 Q 239 103 234 108 Z" fill="#ff3a6a"/>
+              <rect x="220" y="109" width="28" height="12" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="227.84" y="96.34" width="12.32" height="12.32"/>
             </g>
 
-            <!-- Platform 5, cy=142 → heart bottom at 135 -->
+            <!-- Platform 5, cy=142 → icon bottom at 135 -->
             <g>
               <animate attributeName="opacity" values="0;0;0;0;0;1;1;1;1;0" dur="8s" repeatCount="indefinite"/>
-              <ellipse cx="294" cy="142" rx="14" ry="6" fill="#2d8a82"/>
-              <path d="M 294 135 Q 289 130 289 126 Q 289 124 292 124 Q 293 124 294 126 Q 295 124 296 124 Q 299 124 299 126 Q 299 130 294 135 Z" fill="#ff3a6a"/>
+              <rect x="280" y="136" width="28" height="12" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="287.84" y="123.34" width="12.32" height="12.32"/>
             </g>
 
-            <!-- Platform 6, cy=120 → heart bottom at 113 -->
+            <!-- Platform 6, cy=120 → icon bottom at 113 -->
             <g>
               <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1;0" dur="8s" repeatCount="indefinite"/>
-              <ellipse cx="346" cy="120" rx="14" ry="6" fill="#2d8a82"/>
-              <path d="M 346 113 Q 341 108 341 104 Q 341 102 344 102 Q 345 102 346 104 Q 347 102 348 102 Q 351 102 351 104 Q 351 108 346 113 Z" fill="#ff3a6a"/>
+              <rect x="332" y="114" width="28" height="12" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="339.84" y="101.34" width="12.32" height="12.32"/>
             </g>
 
             <!-- Counter (stacked-text approach for cross-browser SMIL compatibility) -->
@@ -1553,7 +1574,7 @@
       <div class="explain-row">
         <div class="explain-text">
           <p data-i18n-html="step1.row4.text">
-            Change the saved scene later — like swapping a coin's collision shape — and every copy you've already placed updates too.
+            Change the saved platform later — like changing its collision shape or its artwork — and every copy you've already placed updates too.
           </p>
         </div>
         <div class="explain-visual">
@@ -1577,12 +1598,12 @@
 
             <!-- Saved scene file card (left) with edit pulse -->
             <!-- 7-second loop. Phases:
-                 0-2.0s   : Heart in source. Hearts on instances. Arrow hidden.
-                 2.0-2.2s : Source heart → star. Border pulses.
+                 0-2.0s   : Orange art in source + on instances. Arrow hidden.
+                 2.0-2.2s : Source art → edited art. Border pulses.
                  2.8-4.5s : Arrow visible.
-                 3.5-3.65s: Instance 1 heart → star.
-                 3.8-3.95s: Instance 2 heart → star.
-                 4.1-4.25s: Instance 3 heart → star.
+                 3.5-3.65s: Instance 1 art → edited art.
+                 3.8-3.95s: Instance 2 art → edited art.
+                 4.1-4.25s: Instance 3 art → edited art.
                  5.5-6.7s : Hold all stars.
                  6.95-7.0s: Snap reset for loop. -->
             <g>
@@ -1601,22 +1622,22 @@
               <rect x="12" y="14" width="108" height="16" rx="5" fill="#241e16"/>
               <rect x="12" y="26" width="108" height="2" fill="#1a1920"/>
               <text x="66" y="25" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#ffb454" text-anchor="middle">OurPlatform.tscn</text>
-              <!-- Heart/star icon centered in the lower area -->
+              <!-- Art / edited-art icon centered in the lower area -->
               <g>
-                <!-- heart visible until 2s -->
-                <path d="M 66 70 Q 54 58 54 50 Q 54 44 60 44 Q 64 44 66 48 Q 68 44 72 44 Q 78 44 78 50 Q 78 58 66 70 Z" fill="#ff3a6a">
+                <!-- orange art visible until 2s -->
+                <use href="#platIcon" x="51.44" y="42.44" width="29.12" height="29.12">
                   <animate attributeName="opacity"
                     values="1;1;0;0;1"
                     keyTimes="0;0.286;0.314;0.95;1"
                     dur="7s" repeatCount="indefinite"/>
-                </path>
-                <!-- star visible from 2.2s onward -->
-                <path d="M 66 44 L 69 54 L 79 54 L 71 60 L 74 70 L 66 64 L 58 70 L 61 60 L 53 54 L 63 54 Z" fill="#ffd84a">
+                </use>
+                <!-- edited art visible from 2.2s onward -->
+                <use href="#platIconAlt" x="51.44" y="42.44" width="29.12" height="29.12">
                   <animate attributeName="opacity"
                     values="0;0;1;1;0"
                     keyTimes="0;0.286;0.314;0.95;1"
                     dur="7s" repeatCount="indefinite"/>
-                </path>
+                </use>
               </g>
             </g>
 
@@ -1659,53 +1680,53 @@
 
             <!-- Instance 1 (flips at 3.5s, keyTimes 0.5) -->
             <g>
-              <ellipse cx="100" cy="140" rx="20" ry="8" fill="#2d8a82"/>
-              <path d="M 100 138 Q 92 130 92 124 Q 92 120 96 120 Q 99 120 100 123 Q 101 120 104 120 Q 108 120 108 124 Q 108 130 100 138 Z" fill="#ff3a6a">
+              <rect x="80" y="132" width="40" height="16" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="89.92" y="118.92" width="20.16" height="20.16">
                 <animate attributeName="opacity"
                   values="1;1;0;0;1"
                   keyTimes="0;0.5;0.521;0.95;1"
                   dur="7s" repeatCount="indefinite"/>
-              </path>
-              <path d="M 100 120 L 102.5 127 L 110 127 L 104 131 L 106.5 138 L 100 134 L 93.5 138 L 96 131 L 90 127 L 97.5 127 Z" fill="#ffd84a">
+              </use>
+              <use href="#platIconAlt" x="88.80" y="117.80" width="22.40" height="22.40">
                 <animate attributeName="opacity"
                   values="0;0;1;1;0"
                   keyTimes="0;0.5;0.521;0.95;1"
                   dur="7s" repeatCount="indefinite"/>
-              </path>
+              </use>
             </g>
 
             <!-- Instance 2 (flips at 3.8s, keyTimes 0.543) -->
             <g>
-              <ellipse cx="200" cy="140" rx="20" ry="8" fill="#2d8a82"/>
-              <path d="M 200 138 Q 192 130 192 124 Q 192 120 196 120 Q 199 120 200 123 Q 201 120 204 120 Q 208 120 208 124 Q 208 130 200 138 Z" fill="#ff3a6a">
+              <rect x="180" y="132" width="40" height="16" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="189.92" y="118.92" width="20.16" height="20.16">
                 <animate attributeName="opacity"
                   values="1;1;0;0;1"
                   keyTimes="0;0.543;0.564;0.95;1"
                   dur="7s" repeatCount="indefinite"/>
-              </path>
-              <path d="M 200 120 L 202.5 127 L 210 127 L 204 131 L 206.5 138 L 200 134 L 193.5 138 L 196 131 L 190 127 L 197.5 127 Z" fill="#ffd84a">
+              </use>
+              <use href="#platIconAlt" x="188.80" y="117.80" width="22.40" height="22.40">
                 <animate attributeName="opacity"
                   values="0;0;1;1;0"
                   keyTimes="0;0.543;0.564;0.95;1"
                   dur="7s" repeatCount="indefinite"/>
-              </path>
+              </use>
             </g>
 
             <!-- Instance 3 (flips at 4.1s, keyTimes 0.586) -->
             <g>
-              <ellipse cx="300" cy="140" rx="20" ry="8" fill="#2d8a82"/>
-              <path d="M 300 138 Q 292 130 292 124 Q 292 120 296 120 Q 299 120 300 123 Q 301 120 304 120 Q 308 120 308 124 Q 308 130 300 138 Z" fill="#ff3a6a">
+              <rect x="280" y="132" width="40" height="16" rx="2" fill="#2d8a82"/>
+              <use href="#platIcon" x="289.92" y="118.92" width="20.16" height="20.16">
                 <animate attributeName="opacity"
                   values="1;1;0;0;1"
                   keyTimes="0;0.586;0.607;0.95;1"
                   dur="7s" repeatCount="indefinite"/>
-              </path>
-              <path d="M 300 120 L 302.5 127 L 310 127 L 304 131 L 306.5 138 L 300 134 L 293.5 138 L 296 131 L 290 127 L 297.5 127 Z" fill="#ffd84a">
+              </use>
+              <use href="#platIconAlt" x="288.80" y="117.80" width="22.40" height="22.40">
                 <animate attributeName="opacity"
                   values="0;0;1;1;0"
                   keyTimes="0;0.586;0.607;0.95;1"
                   dur="7s" repeatCount="indefinite"/>
-              </path>
+              </use>
             </g>
 
             <!-- Caption -->
@@ -1731,9 +1752,9 @@
           <!-- crosshair -->
           <line x1="140" y1="20" x2="140" y2="140" stroke="#5cb0f5" stroke-width="0.5" opacity="0.4"/>
           <line x1="40" y1="80" x2="240" y2="80" stroke="#ff6b6b" stroke-width="0.5" opacity="0.4"/>
-          <!-- the platform: collision circle + heart sprite -->
-          <circle cx="140" cy="80" r="34" fill="#2d8a82" opacity="0.85"/>
-          <path d="M 140 96 Q 122 80 122 70 Q 122 60 130 60 Q 137 60 140 67 Q 143 60 150 60 Q 158 60 158 70 Q 158 80 140 96 Z" fill="#ff3a6a"/>
+          <!-- the platform: collision circle + icon sprite -->
+          <rect x="116" y="54" width="48" height="48" rx="4" fill="#2d8a82" opacity="0.85"/>
+          <use href="#platIcon" x="119.84" y="57.84" width="40.32" height="40.32"/>
 
           <!-- Inventory strip (160-200) -->
           <rect x="0" y="160" width="280" height="40" fill="#1a1920"/>
@@ -1795,20 +1816,17 @@
           <rect x="0" y="115" width="280" height="6" fill="#7ab85c"/>
           <rect x="0" y="121" width="280" height="2" fill="#5fa346"/>
 
-          <!-- Floating platform (instance of OurPlatform.tscn) -->
+          <!-- Floating platform: an instance of OurPlatform.tscn — the icon IS the platform you'd jump on -->
           <g>
             <!-- dashed teal outline showing "this is a scene instance" -->
-            <rect x="166" y="62" width="68" height="26" rx="2" fill="none" stroke="#5ec3a8" stroke-width="0.8" stroke-dasharray="2 1.5"/>
-            <rect x="170" y="70" width="60" height="14" fill="#9a6b3a"/>
-            <rect x="170" y="70" width="60" height="4" fill="#7ab85c"/>
-            <!-- tiny heart on the platform showing it's the same scene -->
-            <path d="M 200 67 Q 196 64 196 61 Q 196 59 198 59 Q 200 59 200 60 Q 200 59 202 59 Q 204 59 204 61 Q 204 64 200 67 Q 200 66 200 67 Z" fill="#ff3a6a"/>
+            <rect x="178" y="60" width="50" height="50" rx="2" fill="none" stroke="#5ec3a8" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+            <use href="#platIcon" x="182" y="64" width="42" height="42"/>
           </g>
-          <!-- Coins (instances of MyCoin.tscn) -->
+          <!-- Coins (instances of MyCoin.tscn) - a separate reusable scene, floating clear of the platform -->
           <g>
-            <rect x="186" y="50" width="38" height="18" rx="2" fill="none" stroke="#5ec3a8" stroke-width="0.8" stroke-dasharray="2 1.5"/>
-            <circle cx="195" cy="58" r="5" fill="#ffd84a" stroke="#c9962d" stroke-width="0.8"/>
-            <circle cx="215" cy="58" r="5" fill="#ffd84a" stroke="#c9962d" stroke-width="0.8"/>
+            <rect x="96" y="92" width="44" height="20" rx="2" fill="none" stroke="#5ec3a8" stroke-width="0.8" stroke-dasharray="2 1.5"/>
+            <circle cx="107" cy="102" r="5" fill="#ffd84a" stroke="#c9962d" stroke-width="0.8"/>
+            <circle cx="129" cy="102" r="5" fill="#ffd84a" stroke="#c9962d" stroke-width="0.8"/>
           </g>
           <!-- Player (instance of Player.tscn) -->
           <g>
@@ -1899,7 +1917,7 @@
             <!-- Child 2: Sprite2D -->
             <rect x="48" y="156" width="152" height="26" rx="3" fill="#2a2832" stroke="#8a7cff" stroke-width="0.8"/>
             <path d="M 60 167 Q 64 162 69 163 Q 73 162 76 165 Q 73 169 69 173 Q 64 169 60 167 Z" fill="#8a7cff"/>
-            <text x="82" y="173" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4" data-i18n-svg="svg.spriteHeart">Sprite2D (heart)</text>
+            <text x="82" y="173" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4" data-i18n-svg="svg.spriteLabel">Sprite2D</text>
 
             <!-- Right side: the viewport showing what's drawn -->
             <text x="260" y="22" font-family="JetBrains Mono, monospace" font-size="11" fill="#888" letter-spacing="1" data-i18n-svg="svg.whatYouSee">WHAT YOU SEE</text>
@@ -1909,9 +1927,9 @@
             <!-- Crosshair -->
             <line x1="360" y1="50" x2="360" y2="168" stroke="#5cb0f5" stroke-width="0.4" opacity="0.4"/>
             <line x1="274" y1="109" x2="446" y2="109" stroke="#ff6b6b" stroke-width="0.4" opacity="0.4"/>
-            <!-- Platform (circle + heart) -->
-            <circle cx="360" cy="109" r="36" fill="#2d8a82" opacity="0.85"/>
-            <path d="M 360 127 Q 344 110 344 99 Q 344 91 352 91 Q 358 91 360 96 Q 362 91 368 91 Q 376 91 376 99 Q 376 110 360 127 Z" fill="#ff3a6a"/>
+            <!-- Platform (circle + icon) -->
+            <rect x="336" y="85" width="48" height="48" rx="4" fill="#2d8a82" opacity="0.85"/>
+            <use href="#platIcon" x="339.84" y="88.84" width="40.32" height="40.32"/>
 
             <!-- Arrow + caption: parent-child relationship visualized -->
             <text x="240" y="220" font-family="Inter, sans-serif" font-size="11" fill="#888" font-style="italic" text-anchor="middle">OurPlatform contains StaticBody2D and Sprite2D as children. StaticBody2D contains CollisionShape2D.</text>
@@ -1919,7 +1937,7 @@
         </div>
 
         <p data-i18n-html="step1.accordion.p3">
-          <strong>Parent moves, children follow.</strong> Children inherit a lot from their parent. Move the parent, and the children move with it. Rotate or scale the parent, the children do the same. Hide the parent, the children disappear too. That's why putting the heart sprite <em>inside</em> the platform (as a child of it) means the heart automatically rides along when you move the platform around. You don't have to move them separately. The same rule applies when one scene is nested inside another — the whole nested scene moves as one piece along with its parent.
+          <strong>Parent moves, children follow.</strong> <em class="kw">OurPlatform</em> is the root of this scene. Its <em class="kw">StaticBody2D</em> and <em class="kw">Sprite2D</em> are children, and the <em class="kw">CollisionShape2D</em> belongs to the <em class="kw">StaticBody2D</em>. Move the root and the whole platform moves together — the sprite and the collision ride along automatically. The same idea applies when you place this scene inside a larger scene.
         </p>
       </div>
     </details>
@@ -1939,7 +1957,7 @@
     <h2 data-i18n="step2.h2">Let's build one.</h2>
 
     <p data-i18n="step2.intro">
-      We'll make a small round platform that bodies can land on, with a picture on it. It only takes three nodes — and once it works, you'll be able to drop it into any level. We'll use a heart for the picture since it's already in the project, but it could be anything.
+      We'll make a small platform that the player can land on. It only takes three nodes: a body, a collision shape, and a sprite for what the platform looks like. Once it works, you'll be able to reuse it anywhere in the game.
     </p>
 
     <p data-i18n="step2.watchIntro">
@@ -2128,11 +2146,11 @@
                 <text x="28" y="473" font-family="Inter, sans-serif" font-size="11" fill="#888">▾</text>
                 <text x="42" y="473" font-family="Inter, sans-serif" font-size="11" fill="#888">📁</text>
                 <text x="58" y="473" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">assets</text>
-                <!-- heart.png (the one we need) -->
-                <g id="heartFile">
-                  <rect x="50" y="481" width="170" height="18" rx="2" fill="transparent" class="heart-row-bg"/>
-                  <path d="M 64 495 Q 58 489 58 484 Q 58 481 62 481 Q 64 481 66 484 Q 68 481 70 481 Q 74 481 74 484 Q 74 489 68 495 Q 66 494 64 495 Z" fill="#ff3a6a"/>
-                  <text x="82" y="497" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">heart.png</text>
+                <!-- icon.png (the one we need) -->
+                <g id="iconFile">
+                  <rect x="50" y="481" width="170" height="18" rx="2" fill="transparent" class="icon-row-bg"/>
+                  <use href="#platIcon" x="57.04" y="479.04" width="17.92" height="17.92"/>
+                  <text x="82" y="497" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">icon.png</text>
                 </g>
                 <!-- other files (greyed out) -->
                 <text x="58" y="518" font-family="Inter, sans-serif" font-size="10" fill="#666">enemy.png</text>
@@ -2200,14 +2218,14 @@
                 <line x1="450" y1="320" x2="755" y2="320" stroke="#ff6b6b" stroke-width="0.5" opacity="0.5"/>
               </g>
 
-              <!-- The assembled platform (heart on circle), shown at end -->
+              <!-- The assembled platform (icon on circle), shown at end -->
               <g id="finalPlatform" class="hidden">
-                <circle cx="602" cy="320" r="50" fill="#2d8a82" opacity="0.85"/>
-                <path d="M 602 348 Q 582 328 582 314 Q 582 302 592 302 Q 599 302 602 310 Q 605 302 612 302 Q 622 302 622 314 Q 622 328 602 348 Z" fill="#ff3a6a"/>
+                <rect x="572" y="294" width="60" height="60" rx="5" fill="#2d8a82" opacity="0.85"/>
+                <use href="#platIcon" x="576.24" y="299.24" width="51.52" height="51.52"/>
               </g>
               <!-- Just the collision circle (shown before sprite is added) -->
               <g id="collisionCircleOnly" class="hidden">
-                <circle cx="602" cy="320" r="50" fill="#2d8a82" opacity="0.85" stroke="#57b3ff" stroke-width="1" stroke-dasharray="3 2"/>
+                <rect x="572" y="294" width="60" height="60" rx="5" fill="#2d8a82" opacity="0.85" stroke="#57b3ff" stroke-width="1" stroke-dasharray="3 2"/>
               </g>
             </g>
 
@@ -2407,7 +2425,7 @@
             <div class="dialog-tree">
               <div class="dialog-tree-row">▾ <span class="dt-icon node-icon">○</span> Node</div>
               <div class="dialog-tree-row" style="padding-left: 20px;">▾ <span class="dt-icon node2d-icon">○</span> Node2D</div>
-              <div class="dialog-tree-row dt-selected" id="spriteOption" style="padding-left: 40px;"><span class="dt-icon sprite-icon">♥</span> Sprite2D</div>
+              <div class="dialog-tree-row dt-selected" id="spriteOption" style="padding-left: 40px;"><span class="dt-icon sprite-icon"><svg width="12" height="12" viewBox="0 0 100 100" style="vertical-align:-1px"><use href="#platIcon"/></svg></span> Sprite2D</div>
             </div>
             <div class="dialog-buttons">
               <div class="dialog-btn dialog-btn-create" id="dialogCreate3">Create</div>
@@ -2421,8 +2439,8 @@
             <div class="shape-dropdown-item">WorldBoundaryShape2D</div>
             <div class="shape-dropdown-item">SegmentShape2D</div>
             <div class="shape-dropdown-item">SeparationRayShape2D</div>
-            <div class="shape-dropdown-item" id="circleShapeItem">CircleShape2D</div>
-            <div class="shape-dropdown-item">RectangleShape2D</div>
+            <div class="shape-dropdown-item">CircleShape2D</div>
+            <div class="shape-dropdown-item" id="rectShapeItem">RectangleShape2D</div>
             <div class="shape-dropdown-item">CapsuleShape2D</div>
             <div class="shape-dropdown-item">ConvexPolygonShape2D</div>
             <div class="shape-dropdown-item">ConcavePolygonShape2D</div>
@@ -2437,10 +2455,10 @@
             </svg>
           </div>
 
-          <!-- ===== HEART DRAG GHOST ===== -->
-          <div class="drag-ghost hidden" id="heartDragGhost">
-            <div class="drag-ghost-icon">♥</div>
-            <div class="drag-ghost-label">heart.png</div>
+          <!-- ===== ICON DRAG GHOST ===== -->
+          <div class="drag-ghost hidden" id="iconDragGhost">
+            <div class="drag-ghost-icon"><svg width="16" height="16" viewBox="0 0 100 100"><use href="#platIcon"/></svg></div>
+            <div class="drag-ghost-label">icon.png</div>
           </div>
 
         </div>
@@ -2469,9 +2487,13 @@
       That's it. Three nodes put together, one shape attached, one file saved. A whole platform.
     </p>
 
+    <p data-i18n-html="step2.spriteNote">
+      We used <em class="kw">icon.png</em> as the picture just because it's already in the project. The <em class="kw">Sprite2D</em> can show <strong>any</strong> PNG in the FileSystem — including artwork you add to the project yourself. Changing the picture doesn't change the collision or the physics; those stay the same.
+    </p>
+
     <div class="callout">
       <div class="callout-label" data-i18n="step2.callout.label">Why those three nodes?</div>
-      <p data-i18n-html="step2.callout.body">Many of the basic interactive objects you'd build in a 2D platformer at least <em>start</em> with these three kinds of nodes: a <strong>body</strong> (handles physics — like getting hit by other things, or holding still while things land on you), a <strong>collision shape</strong> (tells the body what its shape is for hits), and a <strong>sprite</strong> (the picture you see). The body holds the shape and the sprite as its children, so they all move together. Coins, doors, enemies, your player — they often start from this same three-piece base, with small differences for what each one does.</p>
+      <p data-i18n-html="step2.callout.body">The <strong>StaticBody2D</strong> makes the platform a solid object that stays in place. The <strong>CollisionShape2D</strong> defines the area the player can collide with and land on. The <strong>Sprite2D</strong> controls what the platform looks like. Together, they give this scene both a visible appearance and solid collision.</p>
     </div>
 
     <p data-i18n="step2.tryit">
@@ -2544,7 +2566,7 @@
             <text x="44" y="124" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Main</text>
             <text x="28" y="148" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">GameLogic</text>
             <text x="28" y="172" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">TileMap</text>
-            <text x="28" y="196" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Coins</text>
+            <text x="28" y="196" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Platforms</text>
 
             <!-- ===== FILESYSTEM PANEL (bottom-left) ===== -->
             <rect x="0" y="329" width="258" height="232" fill="#21202a"/>
@@ -2558,7 +2580,7 @@
             <!-- OurPlatform.tscn source (fades out during drag) -->
             <g class="w2-source">
               <animate attributeName="opacity" values="1;1;0.4;0.4;0.4;1" dur="4s" repeatCount="indefinite"/>
-              <path d="M 24 437 Q 18 431 18 426 Q 18 423 22 423 Q 24 423 26 426 Q 28 423 30 423 Q 34 423 34 426 Q 34 431 28 437 Q 26 436 24 437 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="17.04" y="421.04" width="17.92" height="17.92"/>
               <text x="44" y="438" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">OurPlatform.tscn</text>
             </g>
             <text x="12" y="462" font-family="Inter, sans-serif" font-size="10" fill="#666">enemy.tscn</text>
@@ -2599,8 +2621,8 @@
             <!-- Dropped instance appears at drop location -->
             <g class="w2-result">
               <animate attributeName="opacity" values="0;0;0;0;0;1;1;0" dur="4s" repeatCount="indefinite"/>
-              <circle cx="660" cy="420" r="32" fill="#2d8a82" opacity="0.85"/>
-              <path d="M 660 437 Q 648 425 648 416 Q 648 408 656 408 Q 660 408 660 412 Q 660 408 664 408 Q 672 408 672 416 Q 672 425 660 437 Z" fill="#ff3a6a"/>
+              <rect x="640" y="402" width="40" height="40" rx="3" fill="#2d8a82" opacity="0.85"/>
+              <use href="#platIcon" x="643.76" y="406.26" width="32.48" height="32.48"/>
             </g>
 
             <!-- Drag ghost: starts at FileSystem (bottom-left, ~SVG 50,425), moves UP to viewport (~SVG 660, 420) -->
@@ -2611,7 +2633,7 @@
               <animate attributeName="opacity" values="0;1;1;1;1;0;0;0" dur="4s" repeatCount="indefinite"/>
               <!-- ghost card -->
               <rect x="0" y="0" width="160" height="30" rx="3" fill="#1a1920" stroke="#57b3ff" stroke-width="1.5" opacity="0.95"/>
-              <path d="M 16 22 Q 10 16 10 11 Q 10 8 14 8 Q 16 8 18 11 Q 20 8 22 8 Q 26 8 26 11 Q 26 16 20 22 Q 18 21 16 22 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="9.04" y="6.04" width="17.92" height="17.92"/>
               <text x="36" y="20" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">OurPlatform.tscn</text>
             </g>
 
@@ -2645,7 +2667,7 @@
             <div class="modifier-tip-row"><span class="mt-key">Hold Alt</span><span class="mt-desc" data-i18n="modtip.alt">Add as child of root node</span></div>
           </div>
 
-          <p style="font-size: 14px; margin-top: 14px;" data-i18n-html="step3.way1.body3">Handy for keeping things organized — like dropping coins as children of a <em class="kw">Coins</em> group node by holding Shift while Coins is selected.</p>
+          <p style="font-size: 14px; margin-top: 14px;" data-i18n-html="step3.way1.body3">Handy for keeping things organized — like adding platforms as children of a <em class="kw">Platforms</em> node by holding Shift while <em class="kw">Platforms</em> is selected.</p>
         </div>
       </div>
 
@@ -2689,9 +2711,9 @@
             <text x="28" y="148" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">GameLogic</text>
             <text x="28" y="172" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">TileMap</text>
             <text x="20" y="196" font-family="Inter, sans-serif" font-size="11" fill="#888">▾</text>
-            <text x="36" y="196" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Coins</text>
-            <text x="52" y="220" font-family="Inter, sans-serif" font-size="11" fill="#888">Coin</text>
-            <text x="52" y="244" font-family="Inter, sans-serif" font-size="11" fill="#888">Coin2</text>
+            <text x="36" y="196" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Platforms</text>
+            <text x="52" y="220" font-family="Inter, sans-serif" font-size="11" fill="#888">Platform</text>
+            <text x="52" y="244" font-family="Inter, sans-serif" font-size="11" fill="#888">Platform2</text>
 
             <!-- Drop-indicator line (pulses where it'll land) -->
             <line x1="20" y1="258" x2="240" y2="258" stroke="#57b3ff" stroke-width="2.5">
@@ -2702,7 +2724,7 @@
             <g class="w3-result">
               <animate attributeName="opacity" values="0;0;0;0;0;1;1;0" dur="4s" repeatCount="indefinite"/>
               <rect x="0" y="252" width="258" height="22" fill="#4a4858"/>
-              <path d="M 38 268 Q 32 262 32 257 Q 32 254 36 254 Q 38 254 40 257 Q 42 254 44 254 Q 48 254 48 257 Q 48 262 42 268 Q 40 267 38 268 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="31.04" y="252.04" width="17.92" height="17.92"/>
               <text x="58" y="268" font-family="Inter, sans-serif" font-size="11" fill="#ffffff" font-weight="600">OurPlatform</text>
             </g>
 
@@ -2718,7 +2740,7 @@
             <!-- OurPlatform.tscn (source - dims during drag) -->
             <g class="w3-source">
               <animate attributeName="opacity" values="1;1;0.4;0.4;0.4;1;1;1" dur="4s" repeatCount="indefinite"/>
-              <path d="M 24 437 Q 18 431 18 426 Q 18 423 22 423 Q 24 423 26 426 Q 28 423 30 423 Q 34 423 34 426 Q 34 431 28 437 Q 26 436 24 437 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="17.04" y="421.04" width="17.92" height="17.92"/>
               <text x="44" y="438" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">OurPlatform.tscn</text>
             </g>
             <text x="12" y="462" font-family="Inter, sans-serif" font-size="10" fill="#666">enemy.tscn</text>
@@ -2731,7 +2753,7 @@
                 dur="4s" repeatCount="indefinite"/>
               <animate attributeName="opacity" values="0;1;1;1;1;0;0;0" dur="4s" repeatCount="indefinite"/>
               <rect x="0" y="0" width="160" height="30" rx="3" fill="#1a1920" stroke="#57b3ff" stroke-width="1.5" opacity="0.95"/>
-              <path d="M 16 22 Q 10 16 10 11 Q 10 8 14 8 Q 16 8 18 11 Q 20 8 22 8 Q 26 8 26 11 Q 26 16 20 22 Q 18 21 16 22 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="9.04" y="6.04" width="17.92" height="17.92"/>
               <text x="36" y="20" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">OurPlatform.tscn</text>
             </g>
 
@@ -2797,7 +2819,7 @@
             <g class="w1-new-tab">
               <animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1" dur="4s" repeatCount="indefinite"/>
               <rect x="372" y="38" width="140" height="20" fill="#2a2832" rx="2" stroke="#57b3ff" stroke-width="1"/>
-              <path d="M 388 50 Q 384 46 384 42 Q 384 39 387 39 Q 390 39 391 42 Q 392 39 395 39 Q 398 39 398 42 Q 398 46 394 50 Q 391 49 388 50 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="383.16" y="36.66" width="15.68" height="15.68"/>
               <text x="406" y="52" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">OurPlatform</text>
               <text x="500" y="52" font-family="Inter, sans-serif" font-size="12" fill="#888">×</text>
             </g>
@@ -2821,9 +2843,9 @@
             <text x="44" y="148" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">GameLogic</text>
             <text x="44" y="172" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">TileMap</text>
             <text x="28" y="196" font-family="Inter, sans-serif" font-size="11" fill="#888">▾</text>
-            <text x="44" y="196" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Coins</text>
-            <text x="60" y="220" font-family="Inter, sans-serif" font-size="11" fill="#888">Coin</text>
-            <text x="60" y="244" font-family="Inter, sans-serif" font-size="11" fill="#888">Coin2</text>
+            <text x="44" y="196" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Platforms</text>
+            <text x="60" y="220" font-family="Inter, sans-serif" font-size="11" fill="#888">Platform</text>
+            <text x="60" y="244" font-family="Inter, sans-serif" font-size="11" fill="#888">Platform2</text>
 
             <!-- ===== FILESYSTEM PANEL (bottom-left, x 0-258, y 329-561) ===== -->
             <rect x="0" y="329" width="258" height="232" fill="#21202a"/>
@@ -2840,7 +2862,7 @@
               <rect x="0" y="438" width="258" height="22" fill="#3a3845">
                 <animate attributeName="fill" values="#3a3845;#3a3845;#57b3ff66;#3a3845;#3a3845" dur="4s" repeatCount="indefinite"/>
               </rect>
-              <path d="M 24 454 Q 18 448 18 443 Q 18 440 22 440 Q 24 440 26 443 Q 28 440 30 440 Q 34 440 34 443 Q 34 448 28 454 Q 26 453 24 454 Z" fill="#ff3a6a"/>
+              <use href="#platIcon" x="17.04" y="438.04" width="17.92" height="17.92"/>
               <text x="44" y="455" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4" font-weight="600">OurPlatform.tscn</text>
             </g>
             <text x="12" y="478" font-family="Inter, sans-serif" font-size="10" fill="#666">enemy.tscn</text>
@@ -2885,9 +2907,9 @@
               <!-- Crosshair -->
               <line x1="610" y1="150" x2="610" y2="520" stroke="#5cb0f5" stroke-width="0.5" opacity="0.5"/>
               <line x1="320" y1="335" x2="900" y2="335" stroke="#ff6b6b" stroke-width="0.5" opacity="0.5"/>
-              <!-- The platform alone (heart on circle) - centered -->
-              <circle cx="610" cy="335" r="55" fill="#2d8a82" opacity="0.85"/>
-              <path d="M 610 363 Q 588 343 588 327 Q 588 314 600 314 Q 608 314 610 322 Q 612 314 620 314 Q 632 314 632 327 Q 632 343 610 363 Z" fill="#ff3a6a"/>
+              <!-- The platform alone (icon on circle) - centered -->
+              <rect x="578" y="306" width="64" height="64" rx="5" fill="#2d8a82" opacity="0.85"/>
+              <use href="#platIcon" x="582.56" y="311.06" width="54.88" height="54.88"/>
             </g>
 
             <!-- ===== INSPECTOR PANEL ===== -->
@@ -2920,7 +2942,7 @@
 
     <div class="callout">
       <div class="callout-label" data-i18n="step3.callout.label">The big idea</div>
-      <p data-i18n-html="step3.callout.body1">Every copy you drop into <em class="kw">main.tscn</em> is <strong>linked back to the original</strong>. Edit <em class="kw">OurPlatform.tscn</em> — change the heart to a star, swap the circle for a rectangle — and every copy picks up the change.</p>
+      <p data-i18n-html="step3.callout.body1">Every copy you drop into <em class="kw">main.tscn</em> is <strong>linked back to the original</strong>. Edit <em class="kw">OurPlatform.tscn</em> — change its artwork, or swap its collision shape — and every copy picks up the change.</p>
       <p data-i18n="step3.callout.body2">There are some exceptions: anything you've already tweaked directly on one specific copy in the level (like its position, scale, or modulate color) stays the way you left it. For everything you haven't touched, though, the source change wins.</p>
     </div>
 
@@ -2950,8 +2972,8 @@
       <div class="quest">
         <div class="quest-num">01</div>
         <div class="quest-body">
-          <h4 data-i18n="step4.q1.title">Build something new with a custom shape.</h4>
-          <p data-i18n-html="step4.q1.body">Build a fresh scene the same way you just did — Node2D root, StaticBody2D as its child, CollisionShape2D under that, Sprite2D as sibling. This time use your own image for the texture, and pick a shape that fits it. <em class="kw">RectangleShape2D</em> works for blocky art, but if your image has an irregular outline, try <em class="kw">ConvexPolygonShape2D</em> and set its points so the collision matches the shape of the picture. <strong>Why this matters:</strong> the three-node pattern is flexible. Same recipe, different parts, different result.</p>
+          <h4 data-i18n="step4.q1.title">Build another solid object or platform.</h4>
+          <p data-i18n-html="step4.q1.body">Build another solid object or platform using different artwork. Choose a collision shape that fits what you made — a <em class="kw">RectangleShape2D</em> for blocky art, a <em class="kw">CircleShape2D</em> for something round, or another shape that matches its outline. <strong>Why this matters:</strong> the same three-node setup works for lots of solid objects — same recipe, different art and shape.</p>
         </div>
       </div>
 
@@ -3047,8 +3069,8 @@ window.CONTENT = {
     "es": "Una vez que la guardas, puedes usarla una y otra vez sin volver a construirla. ¿Necesitas diez plataformas? Arrastra tu escena de plataforma al nivel diez veces. Cada una es una <em>instancia</em> de la misma escena guardada."
   },
   "step1.row4.text": {
-    "en": "Change the saved scene later — like swapping a coin's collision shape — and every copy you've already placed updates too.",
-    "es": "Cambia la escena guardada después — como intercambiar la forma de colisión de una moneda — y cada copia que ya colocaste también se actualiza."
+    "en": "Change the saved platform later — like changing its collision shape or its artwork — and every copy you've already placed updates too.",
+    "es": "Cambia la plataforma guardada después — como cambiar su forma de colisión o su arte — y cada copia que ya colocaste también se actualiza."
   },
   "step1.remember.label": {
     "en": "Remember",
@@ -3083,8 +3105,8 @@ window.CONTENT = {
     "es": "Esto no es solo una forma de organizar las cosas. Cambia cómo se comportan los nodos juntos."
   },
   "step1.accordion.p3": {
-    "en": "<strong>Parent moves, children follow.</strong> Children inherit a lot from their parent. Move the parent, and the children move with it. Hide the parent, and the children go hidden too. In our little platform: the heart (Sprite2D) sits inside the circle (StaticBody2D). Move the circle across the screen and the heart rides along automatically. Nested scenes work the same way — a scene dropped inside another scene is treated as one whole thing when the parent moves.",
-    "es": "<strong>El padre se mueve, los hijos lo siguen.</strong> Los hijos heredan mucho de su padre. Mueve al padre y los hijos se mueven con él. Oculta al padre y los hijos también se ocultan. En nuestra pequeña plataforma: el corazón (Sprite2D) vive dentro del círculo (StaticBody2D). Mueve el círculo por la pantalla y el corazón viaja junto con él automáticamente. Las escenas anidadas funcionan igual — una escena metida dentro de otra escena se trata como una sola cosa cuando el padre se mueve."
+    "en": "<strong>Parent moves, children follow.</strong> <em class=\"kw\">OurPlatform</em> is the root of this scene. Its <em class=\"kw\">StaticBody2D</em> and <em class=\"kw\">Sprite2D</em> are children, and the <em class=\"kw\">CollisionShape2D</em> belongs to the <em class=\"kw\">StaticBody2D</em>. Move the root and the whole platform moves together — the sprite and the collision ride along automatically. The same idea applies when you place this scene inside a larger scene.",
+    "es": "<strong>El padre se mueve, los hijos lo siguen.</strong> <em class=\"kw\">OurPlatform</em> es la raíz de esta escena. Su <em class=\"kw\">StaticBody2D</em> y su <em class=\"kw\">Sprite2D</em> son hijos, y el <em class=\"kw\">CollisionShape2D</em> pertenece al <em class=\"kw\">StaticBody2D</em>. Mueve la raíz y toda la plataforma se mueve junta — el sprite y la colisión viajan con ella automáticamente. La misma idea aplica cuando pones esta escena dentro de una escena más grande."
   },
   "step1.nextbtn": {
     "en": "Next: Let's build one →",
@@ -3095,8 +3117,8 @@ window.CONTENT = {
     "es": "Construyamos una."
   },
   "step2.intro": {
-    "en": "We'll make a small round platform that bodies can land on, with a picture on it. It only takes three nodes — and once it works, you'll be able to drop it into any level. We'll use a heart for the picture since it's already in the project, but it could be anything.",
-    "es": "Vamos a hacer una pequeña plataforma redonda sobre la que puedan aterrizar cuerpos, con una imagen encima. Solo hacen falta tres nodos — y en cuanto funcione, podrás soltarla en cualquier nivel. Usaremos un corazón para la imagen porque ya está en el proyecto, pero podría ser cualquier cosa."
+    "en": "We'll make a small platform that the player can land on. It only takes three nodes: a body, a collision shape, and a sprite for what the platform looks like. Once it works, you'll be able to reuse it anywhere in the game.",
+    "es": "Vamos a hacer una pequeña plataforma sobre la que el jugador pueda aterrizar. Solo hacen falta tres nodos: un cuerpo, una forma de colisión y un sprite para lo que se ve de la plataforma. En cuanto funcione, podrás reutilizarla en cualquier parte del juego."
   },
   "step2.watchIntro": {
     "en": "First, watch the whole thing come together. Hit play and follow along — the camera will move around the editor so you can see exactly what to click.",
@@ -3106,13 +3128,17 @@ window.CONTENT = {
     "en": "That's it. Three nodes put together, one shape attached, one file saved. A whole platform.",
     "es": "Eso es todo. Tres nodos armados juntos, una forma agregada, un archivo guardado. Una plataforma entera."
   },
+  "step2.spriteNote": {
+    "en": "We used <em class=\"kw\">icon.png</em> as the picture just because it's already in the project. The <em class=\"kw\">Sprite2D</em> can show <strong>any</strong> PNG in the FileSystem — including artwork you add to the project yourself. Changing the picture doesn't change the collision or the physics; those stay the same.",
+    "es": "Usamos <em class=\"kw\">icon.png</em> como imagen solo porque ya está en el proyecto. El <em class=\"kw\">Sprite2D</em> puede mostrar <strong>cualquier</strong> PNG del FileSystem — incluido el arte que tú agregues al proyecto. Cambiar la imagen no cambia la colisión ni la física; esas se quedan igual."
+  },
   "step2.callout.label": {
     "en": "Why those three nodes?",
     "es": "¿Por qué esos tres nodos?"
   },
   "step2.callout.body": {
-    "en": "Many of the basic interactive objects you'd build in a 2D platformer at least <em>start</em> with these three kinds of nodes: a <strong>body</strong> (handles physics — like getting hit by other things, or holding still while things land on you), a <strong>collision shape</strong> (tells the body what its shape is for hits), and a <strong>sprite</strong> (the picture you see). The body holds the shape and the sprite as its children, so they all move together. Coins, doors, enemies, your player — they often start from this same three-piece base, with small differences for what each one does.",
-    "es": "Muchos de los objetos interactivos básicos que construirías en un juego de plataformas 2D <em>empiezan</em> al menos con estos tres tipos de nodos: un <strong>cuerpo</strong> (maneja la física — como recibir golpes de otras cosas, o quedarse quieto mientras otras cosas aterrizan encima), una <strong>forma de colisión</strong> (le dice al cuerpo qué forma tiene para los choques), y un <strong>sprite</strong> (la imagen que ves). El cuerpo contiene a la forma y al sprite como hijos, así que todo se mueve junto. Monedas, puertas, enemigos, tu jugador — a menudo empiezan desde esta misma base de tres piezas, con pequeñas diferencias según lo que hace cada uno."
+    "en": "The <strong>StaticBody2D</strong> makes the platform a solid object that stays in place. The <strong>CollisionShape2D</strong> defines the area the player can collide with and land on. The <strong>Sprite2D</strong> controls what the platform looks like. Together, they give this scene both a visible appearance and solid collision.",
+    "es": "El <strong>StaticBody2D</strong> hace que la plataforma sea un objeto sólido que se queda en su lugar. El <strong>CollisionShape2D</strong> define el área con la que el jugador puede chocar y sobre la que puede aterrizar. El <strong>Sprite2D</strong> controla cómo se ve la plataforma. Juntos, le dan a esta escena tanto una apariencia visible como una colisión sólida."
   },
   "step2.tryit": {
     "en": "Now jump into Godot and try it yourself. Same three nodes, same flow — your own scene by the end.",
@@ -3147,8 +3173,8 @@ window.CONTENT = {
     "es": "Mientras arrastras, Godot muestra un pequeño tooltip que te dice cómo mantener Shift o Alt cambia dónde termina la copia nueva en el árbol de escena:"
   },
   "step3.way1.body3": {
-    "en": "Handy for keeping things organized — like dropping coins as children of a <em class=\"kw\">Coins</em> group node by holding Shift while <em class=\"kw\">Coins</em> is selected.",
-    "es": "Útil para mantener las cosas organizadas — como soltar monedas como hijos de un nodo grupo <em class=\"kw\">Coins</em> manteniendo Shift mientras <em class=\"kw\">Coins</em> está seleccionado."
+    "en": "Handy for keeping things organized — like adding platforms as children of a <em class=\"kw\">Platforms</em> node by holding Shift while <em class=\"kw\">Platforms</em> is selected.",
+    "es": "Útil para mantener las cosas organizadas — como agregar plataformas como hijos de un nodo <em class=\"kw\">Platforms</em> manteniendo Shift mientras <em class=\"kw\">Platforms</em> está seleccionado."
   },
   "step3.way2.title": {
     "en": "Drag it into the Scene tree",
@@ -3171,8 +3197,8 @@ window.CONTENT = {
     "es": "La idea principal"
   },
   "step3.callout.body1": {
-    "en": "Every copy you drop into <em class=\"kw\">main.tscn</em> is <strong>linked back to the original</strong>. Edit <em class=\"kw\">OurPlatform.tscn</em> — change the heart to a star, swap the circle for a rectangle — and every copy picks up the change.",
-    "es": "Cada copia que sueltas en <em class=\"kw\">main.tscn</em> está <strong>conectada a la original</strong>. Edita <em class=\"kw\">OurPlatform.tscn</em> — cambia el corazón por una estrella, cambia el círculo por un rectángulo — y cada copia adopta el cambio."
+    "en": "Every copy you drop into <em class=\"kw\">main.tscn</em> is <strong>linked back to the original</strong>. Edit <em class=\"kw\">OurPlatform.tscn</em> — change its artwork, or swap its collision shape — and every copy picks up the change.",
+    "es": "Cada copia que sueltas en <em class=\"kw\">main.tscn</em> está <strong>conectada a la original</strong>. Edita <em class=\"kw\">OurPlatform.tscn</em> — cambia su arte, o cambia su forma de colisión — y cada copia adopta el cambio."
   },
   "step3.callout.body2": {
     "en": "There are some exceptions: anything you've already tweaked directly on one specific copy in the level (like its position, scale, or modulate color) stays the way you left it. For everything you haven't touched, though, the source change wins.",
@@ -3195,12 +3221,12 @@ window.CONTENT = {
     "es": "Construiste una escena, la pusiste en un nivel. Ese es el ciclo básico de trabajar en Godot — casi todo lo que vas a construir es alguna versión de esos movimientos. Aquí hay tres formas de practicar."
   },
   "step4.q1.title": {
-    "en": "Build something new with a custom shape.",
-    "es": "Construye algo nuevo con una forma personalizada."
+    "en": "Build another solid object or platform.",
+    "es": "Construye otro objeto sólido o plataforma."
   },
   "step4.q1.body": {
-    "en": "Build a fresh scene the same way you just did — Node2D root, StaticBody2D as its child, CollisionShape2D under that, Sprite2D as sibling. This time use your own image for the texture, and pick a shape that fits it. <em class=\"kw\">RectangleShape2D</em> works for blocky art, but if your image has an irregular outline, try <em class=\"kw\">ConvexPolygonShape2D</em> and set its points so the collision matches the shape of the picture. <strong>Why this matters:</strong> the three-node pattern is flexible. Same recipe, different parts, different result.",
-    "es": "Construye una escena nueva de la misma forma que acabas de hacer — Node2D como raíz, StaticBody2D como su hijo, CollisionShape2D debajo, Sprite2D como hermano. Esta vez usa tu propia imagen para la textura, y elige una forma que le vaya bien. <em class=\"kw\">RectangleShape2D</em> funciona para arte con formas cuadradas, pero si tu imagen tiene un contorno irregular, prueba <em class=\"kw\">ConvexPolygonShape2D</em> y ajusta sus puntos para que la colisión coincida con la forma de la imagen. <strong>Por qué importa:</strong> el patrón de tres nodos es flexible. Misma receta, distintas piezas, distinto resultado."
+    "en": "Build another solid object or platform using different artwork. Choose a collision shape that fits what you made — a <em class=\"kw\">RectangleShape2D</em> for blocky art, a <em class=\"kw\">CircleShape2D</em> for something round, or another shape that matches its outline. <strong>Why this matters:</strong> the same three-node setup works for lots of solid objects — same recipe, different art and shape.",
+    "es": "Construye otro objeto sólido o plataforma usando un arte diferente. Elige una forma de colisión que le vaya bien a lo que hiciste — un <em class=\"kw\">RectangleShape2D</em> para arte cuadrado, un <em class=\"kw\">CircleShape2D</em> para algo redondo, u otra forma que coincida con su contorno. <strong>Por qué importa:</strong> la misma configuración de tres nodos sirve para muchos objetos sólidos — misma receta, distinto arte y forma."
   },
   "step4.q2.title": {
     "en": "Place ten OurPlatform copies in main.tscn.",
@@ -3266,9 +3292,9 @@ window.CONTENT = {
     "en": "OurPlatform (root)",
     "es": "OurPlatform (raíz)"
   },
-  "svg.spriteHeart": {
-    "en": "Sprite2D (heart)",
-    "es": "Sprite2D (corazón)"
+  "svg.spriteLabel": {
+    "en": "Sprite2D",
+    "es": "Sprite2D"
   },
   "ctrl.play": {
     "en": "▶ Play",
@@ -3363,12 +3389,12 @@ window.CONTENT = {
     "es": "Haz clic en <strong>▾</strong> junto a Shape."
   },
   "cap.t62900": {
-    "en": "A list of shape types appears. We want <em class=\"kw\">CircleShape2D</em>.",
-    "es": "Aparece una lista de tipos de forma. Queremos <em class=\"kw\">CircleShape2D</em>."
+    "en": "A list of shape types appears. We want <em class=\"kw\">RectangleShape2D</em> — a good fit for a square platform.",
+    "es": "Aparece una lista de tipos de forma. Queremos <em class=\"kw\">RectangleShape2D</em> — una buena opción para una plataforma cuadrada."
   },
   "cap.t66800": {
-    "en": "Shape is now <em class=\"kw\">CircleShape2D</em>. The collision area is set — invisible at runtime, but the physics engine sees it.",
-    "es": "Shape ahora es <em class=\"kw\">CircleShape2D</em>. El área de colisión queda lista — invisible durante el juego, pero el motor de física la ve."
+    "en": "Shape is now <em class=\"kw\">RectangleShape2D</em>, sized to fit the platform. The collision area is set — invisible at runtime, but the physics engine sees it.",
+    "es": "Shape ahora es <em class=\"kw\">RectangleShape2D</em>, del tamaño de la plataforma. El área de colisión queda lista — invisible durante el juego, pero el motor de física la ve."
   },
   "cap.t73000": {
     "en": "Now the visual: a <em class=\"kw\">Sprite2D</em>. We want it next to <em class=\"kw\">StaticBody2D</em>, not inside it.",
@@ -3391,20 +3417,20 @@ window.CONTENT = {
     "es": "El <em class=\"kw\">Sprite2D</em> necesita una textura — una imagen para mostrar. Vamos a tomar una del <strong>FileSystem</strong>."
   },
   "cap.t97000": {
-    "en": "Find <em class=\"kw\">heart.png</em> in the <em class=\"kw\">assets</em> folder.",
-    "es": "Encuentra <em class=\"kw\">heart.png</em> en la carpeta <em class=\"kw\">assets</em>."
+    "en": "Find <em class=\"kw\">icon.png</em> in the <em class=\"kw\">assets</em> folder.",
+    "es": "Encuentra <em class=\"kw\">icon.png</em> en la carpeta <em class=\"kw\">assets</em>."
   },
   "cap.t100000": {
-    "en": "Drag <em class=\"kw\">heart.png</em> onto the <strong>Texture</strong> slot in the Inspector.",
-    "es": "Arrastra <em class=\"kw\">heart.png</em> hasta la ranura <strong>Texture</strong> en el Inspector."
+    "en": "Drag <em class=\"kw\">icon.png</em> onto the <strong>Texture</strong> slot in the Inspector.",
+    "es": "Arrastra <em class=\"kw\">icon.png</em> hasta la ranura <strong>Texture</strong> en el Inspector."
   },
   "cap.t104200": {
-    "en": "Texture set. The <em class=\"kw\">Sprite2D</em> now displays the heart in the viewport.",
-    "es": "Textura asignada. El <em class=\"kw\">Sprite2D</em> ahora muestra el corazón en el viewport."
+    "en": "Texture set. The <em class=\"kw\">Sprite2D</em> now displays the image in the viewport.",
+    "es": "Textura asignada. El <em class=\"kw\">Sprite2D</em> ahora muestra la imagen en el viewport."
   },
   "cap.t109000": {
-    "en": "A working platform — circle collision plus heart sprite. Three nodes, working together.",
-    "es": "Una plataforma que funciona — colisión de círculo más sprite de corazón. Tres nodos, trabajando juntos."
+    "en": "A working platform — a rectangle collision box plus an image sprite. Three nodes, working together.",
+    "es": "Una plataforma que funciona — una caja de colisión rectangular más un sprite con imagen. Tres nodos, trabajando juntos."
   },
   "cap.t115000": {
     "en": "Last step: save with <strong>Ctrl+S</strong> (Mac: <strong>Cmd+S</strong>) as <em class=\"kw\">OurPlatform.tscn</em>.",
@@ -3910,7 +3936,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setText('shapeValue', '<empty>');
     setText('textureValue', '<empty>');
 
-    hide('heartDragGhost');
+    hide('iconDragGhost');
 
     setCaption('Press <strong>Play</strong> to see the whole construction.');
     progressFill.style.width = '0%';
@@ -4255,23 +4281,23 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       t: 64500,
       do: () => {
-        // Measure the actual CircleShape2D row position via DOM. More reliable
+        // Measure the actual RectangleShape2D row position via DOM. More reliable
         // than hand-calculated percentages because it adapts to whatever the
         // rendered layout actually is.
         if (isSeeking) {
-          cursorToElement(document.getElementById('circleShapeItem'));
+          cursorToElement(document.getElementById('rectShapeItem'));
           return;
         }
         // For normal playback, the dropdown must be visible (already shown at t=41900)
         // so its layout is computed. Position the cursor at the row.
-        cursorToElement(document.getElementById('circleShapeItem'));
+        cursorToElement(document.getElementById('rectShapeItem'));
       }
     },
     {
       t: 66000,
       do: () => {
         // Cursor has arrived (cursorTo at 43500 + 1.4s transition = ~44900)
-        document.getElementById('circleShapeItem').classList.add('highlight');
+        document.getElementById('rectShapeItem').classList.add('highlight');
       }
     },
     {
@@ -4284,8 +4310,8 @@ document.addEventListener('DOMContentLoaded', () => {
       t: 66800,
       do: () => {
         hide('shapeDropdown');
-        document.getElementById('circleShapeItem').classList.remove('highlight');
-        setText('shapeValue', 'CircleShape2D');
+        document.getElementById('rectShapeItem').classList.remove('highlight');
+        setText('shapeValue', 'RectangleShape2D');
         cursor.classList.add('hidden-cursor');
       },
       caption: 'cap.t66800'
@@ -4379,7 +4405,7 @@ document.addEventListener('DOMContentLoaded', () => {
       caption: 'cap.t86400'
     },
 
-    // -------- ACT 9: DRAG HEART.PNG ONTO TEXTURE (60-68s) --------
+    // -------- ACT 9: DRAG ICON.PNG ONTO TEXTURE (60-68s) --------
     // Camera stays at cam-full throughout — both FileSystem (bottom-left) and
     // Inspector (right) are visible at once so the drag path is clear.
     {
@@ -4399,7 +4425,7 @@ document.addEventListener('DOMContentLoaded', () => {
       t: 100000,
       do: () => {
         cursor.classList.remove('hidden-cursor');
-        // heart.png at SVG (90, 597) → 7.5% x, 82.9% y
+        // icon.png at SVG (90, 597) → 7.5% x, 82.9% y
         cursorTo(6.8, 68.5);
       },
       caption: 'cap.t100000'
@@ -4407,8 +4433,8 @@ document.addEventListener('DOMContentLoaded', () => {
     {
       t: 101800,
       do: () => {
-        // Start dragging - show ghost at the heart's current SVG location
-        const ghost = document.getElementById('heartDragGhost');
+        // Start dragging - show ghost at the icon's current SVG location
+        const ghost = document.getElementById('iconDragGhost');
         ghost.classList.remove('hidden');
         ghost.style.left = '6.8%';
         ghost.style.top = '68.5%';
@@ -4420,7 +4446,7 @@ document.addEventListener('DOMContentLoaded', () => {
       do: () => {
         // Move ghost and cursor to Texture slot at SVG (1095, 182) → 91.2% x, 25.3% y
         // Camera stays at cam-full — both panels visible
-        const ghost = document.getElementById('heartDragGhost');
+        const ghost = document.getElementById('iconDragGhost');
         ghost.style.left = '91.7%';
         ghost.style.top = '25.7%';
         cursorTo(91.7, 25.7);
@@ -4432,8 +4458,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Drop
         cursor.classList.remove('clicking');
         cursorClick();
-        hide('heartDragGhost');
-        setText('textureValue', 'heart.png');
+        hide('iconDragGhost');
+        setText('textureValue', 'icon.png');
       },
       caption: 'cap.t104200'
     },
@@ -4669,7 +4695,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { t: 43500,  label: 'Add CollisionShape2D' },
       { t: 56000,  label: 'Set shape to Circle' },
       { t: 73000,  label: 'Add Sprite2D' },
-      { t: 91000,  label: 'Drag heart.png' },
+      { t: 91000,  label: 'Drag icon.png' },
       { t: 109000, label: 'Finish & save' }
     ];
     ACT_STARTS.forEach((act) => {
@@ -4755,7 +4781,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stateAfter: 'collision-added'
     },
 
-    // ---- Step 7-8: Set Shape to CircleShape2D via inspector dropdown ----
+    // ---- Step 7-8: Set Shape to RectangleShape2D via inspector dropdown ----
     {
       prompt: 'In the <strong>Inspector</strong> (right panel), click the <strong>▾</strong> dropdown next to <em class="kw">Shape</em>.',
       hint: 'Look at the right panel. The Shape row has a small blue <strong>▾</strong> button at the far right of the row.',
@@ -4765,11 +4791,11 @@ document.addEventListener('DOMContentLoaded', () => {
       stateAfter: 'dropdown-open-shape'
     },
     {
-      prompt: 'In the dropdown, click <strong>CircleShape2D</strong> to set the shape.',
-      hint: 'CircleShape2D is the fourth item in the "New" section of the dropdown — look for the round O icon.',
-      // CircleShape2D row in dropdown SVG: x=1006, y=284, w=172, h=20
-      // Percentages: 83.833%, 39.444%, 14.333%, 2.778%
-      target: { x: 83.83, y: 39.44, w: 14.33, h: 2.78 },
+      prompt: 'In the dropdown, click <strong>RectangleShape2D</strong> to set the shape.',
+      hint: 'RectangleShape2D is the fifth item in the "New" section of the dropdown — look for the square icon.',
+      // RectangleShape2D row in dropdown SVG: x=1006, y=305, w=172, h=20
+      // Percentages: 83.833%, 42.361%, 14.333%, 2.778%
+      target: { x: 83.83, y: 42.36, w: 14.33, h: 2.78 },
       stateAfter: 'shape-set'
     },
 
@@ -4795,11 +4821,11 @@ document.addEventListener('DOMContentLoaded', () => {
       stateAfter: 'sprite-added'
     },
 
-    // ---- Step 12: Drag heart.png onto Texture slot ----
+    // ---- Step 12: Drag icon.png onto Texture slot ----
     {
-      prompt: 'Drag <em class="kw">heart.png</em> from the FileSystem onto the <em class="kw">Texture</em> slot in the Inspector. <span style="opacity:0.7;">(Just click <em class="kw">heart.png</em> to simulate the drag.)</span>',
-      hint: '<em class="kw">heart.png</em> is in the FileSystem panel (bottom-left), inside the assets folder. The pink heart icon sits next to the label.',
-      // heart.png row SVG: x=50, y=481, w=170, h=18
+      prompt: 'Drag <em class="kw">icon.png</em> from the FileSystem onto the <em class="kw">Texture</em> slot in the Inspector. <span style="opacity:0.7;">(Just click <em class="kw">icon.png</em> to simulate the drag.)</span>',
+      hint: '<em class="kw">icon.png</em> is in the FileSystem panel (bottom-left), inside the assets folder. The orange platform icon sits next to the label.',
+      // icon.png row SVG: x=50, y=481, w=170, h=18
       // Percentages: 4.167%, 66.806%, 14.167%, 2.500%
       target: { x: 4.17, y: 66.81, w: 14.17, h: 2.5 },
       stateAfter: 'done'
@@ -4843,7 +4869,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Done state - show celebration
       const done = document.createElement('div');
       done.style.cssText = 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(20,17,30,0.85);color:var(--ink);text-align:center;padding:20px;';
-      done.innerHTML = '<div style="font-family:Fraunces,serif;font-size:24px;color:var(--accent);margin-bottom:10px;">Scene built!</div><div style="color:var(--ink-dim);font-size:14px;">You\'ve assembled all three nodes and assigned the heart texture.</div>';
+      done.innerHTML = '<div style="font-family:Fraunces,serif;font-size:24px;color:var(--accent);margin-bottom:10px;">Scene built!</div><div style="color:var(--ink-dim);font-size:14px;">You\'ve assembled all three nodes and assigned the image texture.</div>';
       tryStage.appendChild(done);
     }
   }
@@ -4966,9 +4992,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <text x="12" y="436" font-family="Inter, sans-serif" font-size="10" fill="#888" data-i18n-svg="gd.starFavorites">★ Favorites:</text>
         <text x="12" y="455" font-family="Inter, sans-serif" font-size="11" fill="#888">▾  📁 res://</text>
         <text x="28" y="473" font-family="Inter, sans-serif" font-size="11" fill="#888">▾  📁 assets</text>
-        <!-- heart.png (the target) -->
-        <path d="M 64 495 Q 58 489 58 484 Q 58 481 62 481 Q 64 481 66 484 Q 68 481 70 481 Q 74 481 74 484 Q 74 489 68 495 Q 66 494 64 495 Z" fill="#ff3a6a"/>
-        <text x="82" y="497" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">heart.png</text>
+        <!-- icon.png (the target) -->
+        <use href="#platIcon" x="57.04" y="479.04" width="17.92" height="17.92"/>
+        <text x="82" y="497" font-family="Inter, sans-serif" font-size="10" fill="#d4d4d4">icon.png</text>
         <text x="58" y="518" font-family="Inter, sans-serif" font-size="10" fill="#666">enemy.png</text>
         <text x="58" y="535" font-family="Inter, sans-serif" font-size="10" fill="#666">flag.png</text>
 
@@ -4982,8 +5008,8 @@ document.addEventListener('DOMContentLoaded', () => {
           <line x1="602" y1="200" x2="602" y2="450" stroke="#5cb0f5" stroke-width="0.5" opacity="0.5"/>
           <line x1="450" y1="320" x2="755" y2="320" stroke="#ff6b6b" stroke-width="0.5" opacity="0.5"/>
         ` : ''}
-        ${ss ? `<circle cx="602" cy="320" r="50" fill="#2d8a82" opacity="0.85"/>` : ''}
-        ${tx ? `<path d="M 602 348 Q 582 328 582 314 Q 582 302 592 302 Q 599 302 602 310 Q 605 302 612 302 Q 622 302 622 314 Q 622 328 602 348 Z" fill="#ff3a6a"/>` : ''}
+        ${ss ? `<rect x="572" y="294" width="60" height="60" rx="5" fill="#2d8a82" opacity="0.85"/>` : ''}
+        ${tx ? `<use href="#platIcon" x="576.24" y="299.24" width="51.52" height="51.52"/>` : ''}
 
         <!-- ===== INSPECTOR PANEL ===== -->
         <rect x="947" y="35" width="253" height="526" fill="#21202a"/>
@@ -5003,7 +5029,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <text x="1059" y="152" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#d4d4d4">CollisionShape2D</text>
           <text x="963" y="186" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Shape</text>
           <rect x="1041" y="174" width="120" height="22" rx="2" fill="#1a1920"/>
-          <text x="1051" y="189" font-family="Inter, sans-serif" font-size="10" fill="${ss ? '#d4d4d4' : '#888'}">${ss ? 'CircleShape2D' : '&lt;empty&gt;'}</text>
+          <text x="1051" y="189" font-family="Inter, sans-serif" font-size="10" fill="${ss ? '#d4d4d4' : '#888'}">${ss ? 'RectangleShape2D' : '&lt;empty&gt;'}</text>
           <rect x="1144" y="174" width="14" height="22" fill="#1a1920"/>
           <rect x="1160" y="174" width="22" height="22" rx="2" fill="#2a2832" stroke="#5cb0f5" stroke-width="0.5"/>
           <text x="1171" y="190" font-family="Inter, sans-serif" font-size="12" fill="#5cb0f5" text-anchor="middle">▾</text>
@@ -5019,7 +5045,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <text x="1057" y="152" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#d4d4d4">Sprite2D</text>
           <text x="963" y="186" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Texture</text>
           <rect x="1041" y="174" width="120" height="22" rx="2" fill="#1a1920"/>
-          <text x="1051" y="189" font-family="Inter, sans-serif" font-size="10" fill="${tx ? '#d4d4d4' : '#888'}">${tx ? 'heart.png' : '&lt;empty&gt;'}</text>
+          <text x="1051" y="189" font-family="Inter, sans-serif" font-size="10" fill="${tx ? '#d4d4d4' : '#888'}">${tx ? 'icon.png' : '&lt;empty&gt;'}</text>
           <text x="963" y="214" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4">Offset</text>
           <text x="963" y="236" font-family="Inter, sans-serif" font-size="11" fill="#d4d4d4" data-i18n-svg="gd.animation">Animation</text>
         ` : ''}
@@ -5053,10 +5079,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <text x="1020" y="240">↟  WorldBoundaryShape2D</text>
           <text x="1020" y="259">/  SegmentShape2D</text>
           <text x="1020" y="278">↓  SeparationRayShape2D</text>
-          <!-- CircleShape2D (highlighted) -->
-          <rect x="1006" y="284" width="172" height="20" fill="#4a4858"/>
-          <text x="1020" y="299" fill="#ffffff" font-weight="600">○  CircleShape2D</text>
-          <text x="1020" y="320">▢  RectangleShape2D</text>
+          <!-- RectangleShape2D (highlighted) -->
+          <text x="1020" y="299">○  CircleShape2D</text>
+          <rect x="1006" y="305" width="172" height="20" fill="#4a4858"/>
+          <text x="1020" y="320" fill="#ffffff" font-weight="600">▢  RectangleShape2D</text>
           <text x="1020" y="339">○  CapsuleShape2D</text>
           <text x="1020" y="358">⬠  ConvexPolygonShape2D</text>
         </g>
